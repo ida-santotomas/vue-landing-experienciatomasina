@@ -21,14 +21,14 @@ function rangoFecha(inicio, fin) {
 </script>
 
 <template>
-  <section class="py-14 px-6 bg-zinc-50 dark:bg-zinc-900">
+  <section class="py-14 px-6 bg-primary-50/30 dark:bg-zinc-900">
     <div class="max-w-6xl mx-auto">
 
-      <div class="flex items-baseline justify-between mb-6 border-b border-zinc-200 dark:border-zinc-700 pb-4">
-        <h2 class="text-xl font-bold uppercase tracking-wide text-zinc-700 dark:text-zinc-200">
+      <div class="flex items-baseline justify-between mb-6 border-b border-primary-200 dark:border-zinc-700 pb-4">
+        <h2 class="font-display text-xl font-bold uppercase tracking-wide text-primary-800 dark:text-zinc-200">
           {{ titulo }}
         </h2>
-        <a v-if="verMas" :href="verMas.url" class="text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors flex items-center gap-1 shrink-0">
+        <a v-if="verMas" :href="verMas.url" class="text-sm text-boton-main dark:text-boton-main hover:text-boton-main-hover dark:hover:text-boton-main-hover transition-colors flex items-center gap-1 shrink-0">
           {{ verMas.texto }}
           <svg class="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -43,7 +43,7 @@ function rangoFecha(inicio, fin) {
           :href="evento.url"
           class="flex overflow-hidden rounded-lg bg-white dark:bg-zinc-800 shadow-[0_4px_16px_rgba(0,0,0,0.07),0_-2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4),0_-2px_8px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.11),0_-2px_8px_rgba(0,0,0,0.05)] transition-shadow group"
         >
-          <div class="bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex flex-col items-center justify-center px-4 shrink-0 min-w-[64px]">
+          <div class="bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-400 flex flex-col items-center justify-center px-4 shrink-0 min-w-[64px]">
             <template v-if="evento.fechaFin">
               <span class="text-xs font-semibold uppercase tracking-wide opacity-80 leading-none">
                 {{ rangoFecha(evento.fechaInicio, evento.fechaFin) }}
@@ -56,7 +56,7 @@ function rangoFecha(inicio, fin) {
           </div>
 
           <div class="flex flex-col justify-center px-4 py-3 gap-1.5 min-w-0">
-            <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-800 dark:group-hover:text-indigo-300 leading-snug transition-colors line-clamp-2">
+            <p class="text-sm font-semibold text-primary-700 dark:text-primary-400 group-hover:text-primary-900 dark:group-hover:text-primary-300 leading-snug transition-colors line-clamp-2">
               {{ evento.titulo }}
             </p>
             <div v-if="evento.hora || evento.lugar" class="flex flex-wrap items-center gap-x-3 gap-y-0.5">

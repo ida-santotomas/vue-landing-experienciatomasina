@@ -1,19 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap");
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@font-face {
+  font-family: "Neue Helvetica Compressed";
+  src: url("/fonts/NeueHelveticaCompressed.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
 
 @theme {
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Roboto', system-ui, sans-serif;
+  --font-display: 'Neue Helvetica Compressed', sans-serif;
+
+  --color-primary-50: #e0f7f3;
+  --color-primary-100: #b3ece2;
+  --color-primary-200: #80e0cf;
+  --color-primary-300: #4dd4bc;
+  --color-primary-400: #26c9ac;
+  --color-primary-500: #009c88;
+  --color-primary-600: #008b7a;
+  --color-primary-700: #007a6b;
+  --color-primary-800: #00695b;
+  --color-primary-900: #004f45;
+
+  --color-crema: #d9d7ccc2;
+  --color-bg-light: #e6edec;
+  --color-bg-tomasino: #d2d8cc;
+
+  --color-secondary-50: #e6f5ec;
+  --color-secondary-100: #c7e8d1;
+  --color-secondary-200: #a0d9b2;
+  --color-secondary-300: #79ca93;
+  --color-secondary-400: #52bb74;
+  --color-secondary-500: #00a03c;
+  --color-secondary-600: #008c34;
+  --color-secondary-700: #00772c;
+  --color-secondary-800: #006224;
+  --color-secondary-900: #004018;
+
+  --color-boton-main: #ff6f43;
+  --color-boton-main-hover: #db542b;
+
+  --color-stage-vocacional: #c1c600;
+  --color-stage-matricula: #009fc6;
+  --color-stage-induccion: #009b84;
+  --color-stage-primer-ano: #fba84b;
+  --color-stage-segundo-ano: #004136;
+  --color-stage-cursos: #13a538;
+  --color-stage-egreso: #bdced1;
+  --color-stage-insercion: #47C500;
+
+  --radius-custom: 0 24px 0 24px;
+  --shadow-custom: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
 html {
+  scroll-behavior: smooth;
   color-scheme: light;
 }
+
 html.dark {
   color-scheme: dark;
 }
+
 body {
   font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display) !important;
 }

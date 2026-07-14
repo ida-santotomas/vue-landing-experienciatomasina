@@ -53,8 +53,8 @@ onUnmounted(() => clearInterval(timer))
           <!-- Texto alineado al borde izquierdo del max-w-6xl, contenido a ~50% -->
           <div class="flex flex-col gap-6" style="padding-left: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem)); max-width: 56rem;">
             <h1
-              class="font-black leading-none tracking-tight"
-              style="font-size: clamp(2.8rem, 4.5vw, 5rem); background: linear-gradient(135deg, #a78bfa 0%, #e879f9 50%, #fb923c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"
+              class="font-display font-black leading-none tracking-tight"
+              style="font-size: clamp(2.8rem, 4.5vw, 5rem);"
             >
               {{ slide.titulo }}
             </h1>
@@ -66,8 +66,7 @@ onUnmounted(() => clearInterval(timer))
             <a
               v-if="slide.cta"
               :href="slide.cta.url"
-              class="self-start text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-lg transition-all hover:bg-white/20"
-              style="border: 2px solid rgba(255,255,255,0.4); color: #fff;"
+              class="self-start text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-lg transition-all bg-boton-main hover:bg-boton-main-hover text-white"
             >
               {{ slide.cta.texto }}
             </a>

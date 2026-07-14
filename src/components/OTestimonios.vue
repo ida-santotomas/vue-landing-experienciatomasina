@@ -31,9 +31,9 @@ onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
-  <section class="py-16 bg-zinc-50 dark:bg-zinc-900 px-6">
+  <section class="py-16 bg-primary-50/50 dark:bg-zinc-900 px-6">
     <div class="max-w-6xl mx-auto">
-      <h2 v-if="titulo" class="text-2xl font-semibold text-zinc-800 dark:text-zinc-100 text-center mb-10">
+      <h2 v-if="titulo" class="font-display text-2xl font-semibold text-primary-800 dark:text-zinc-100 text-center mb-10">
         {{ titulo }}
       </h2>
 
@@ -58,7 +58,7 @@ onUnmounted(() => clearInterval(timer))
                     class="w-10 h-10 rounded-full object-cover shrink-0"
                   />
                   <div>
-                    <p class="font-medium text-zinc-800 dark:text-zinc-100 text-sm">{{ item.nombre }}</p>
+                    <p class="font-medium text-primary-800 dark:text-zinc-100 text-sm">{{ item.nombre }}</p>
                     <p class="text-xs text-zinc-400 dark:text-zinc-500">{{ item.carrera }}</p>
                   </div>
                 </div>
@@ -69,7 +69,7 @@ onUnmounted(() => clearInterval(timer))
 
         <button
           @click="prev"
-          class="absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-500 text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+          class="absolute -left-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-zinc-800 border border-primary-200 dark:border-zinc-700 shadow-sm hover:border-primary-400 dark:hover:border-primary-500 text-zinc-500 dark:text-zinc-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
           aria-label="Anterior"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -78,7 +78,7 @@ onUnmounted(() => clearInterval(timer))
         </button>
         <button
           @click="next"
-          class="absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-500 text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+          class="absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-white dark:bg-zinc-800 border border-primary-200 dark:border-zinc-700 shadow-sm hover:border-primary-400 dark:hover:border-primary-500 text-zinc-500 dark:text-zinc-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
           aria-label="Siguiente"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -94,7 +94,7 @@ onUnmounted(() => clearInterval(timer))
           @click="goTo(i - 1)"
           :class="[
             'w-2 h-2 rounded-full transition-colors',
-            (i - 1) === current ? 'bg-indigo-600 dark:bg-indigo-400' : 'bg-zinc-300 dark:bg-zinc-600'
+            (i - 1) === current ? 'bg-primary-600 dark:bg-primary-400' : 'bg-primary-200 dark:bg-zinc-600'
           ]"
           :aria-label="`Posición ${i}`"
         />

@@ -17,12 +17,12 @@ const iconos = {
 </script>
 
 <template>
-  <section class="py-14 px-6 bg-white dark:bg-zinc-950">
+  <section class="py-14 px-6 bg-crema dark:bg-zinc-950">
     <div class="max-w-6xl mx-auto">
 
       <!-- Encabezado -->
       <div v-if="titulo || bajada" class="mb-8 flex flex-col gap-2 max-w-2xl">
-        <h2 v-if="titulo" class="text-3xl font-bold text-slate-800 dark:text-zinc-100">{{ titulo }}</h2>
+        <h2 v-if="titulo" class="font-display text-3xl font-bold text-primary-800 dark:text-zinc-100">{{ titulo }}</h2>
         <p v-if="bajada" class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">{{ bajada }}</p>
       </div>
 
@@ -33,19 +33,19 @@ const iconos = {
           :key="i"
           class="rounded-xl p-7 flex flex-col gap-4"
           :class="item.acento
-            ? 'bg-indigo-700 dark:bg-indigo-800 text-white'
-            : 'bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800'"
+            ? 'bg-primary-700 dark:bg-primary-800 text-white'
+            : 'bg-white/80 dark:bg-zinc-900 border border-primary-100 dark:border-zinc-800'"
         >
           <!-- Icono (solo cards sin acento) -->
-          <div v-if="!item.acento && item.icono" class="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <div v-if="!item.acento && item.icono" class="w-12 h-12 rounded-full bg-primary-50 dark:bg-primary-950 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
               <path stroke-linecap="round" stroke-linejoin="round" :d="iconos[item.icono] ?? iconos.estrella" />
             </svg>
           </div>
 
           <!-- Texto -->
           <div class="flex flex-col gap-2 flex-1">
-            <h3 class="text-xl font-bold" :class="item.acento ? 'text-white' : 'text-slate-800 dark:text-zinc-100'">{{ item.titulo }}</h3>
+            <h3 class="font-display text-xl font-bold" :class="item.acento ? 'text-white' : 'text-primary-800 dark:text-zinc-100'">{{ item.titulo }}</h3>
             <p v-if="item.descripcion" class="text-sm leading-relaxed" :class="item.acento ? 'text-white/75' : 'text-zinc-500 dark:text-zinc-400'">{{ item.descripcion }}</p>
           </div>
 
@@ -55,8 +55,8 @@ const iconos = {
             :href="item.url"
             class="self-start text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
             :class="item.acento
-              ? 'bg-white text-indigo-700 hover:bg-indigo-50'
-              : 'border border-slate-700 dark:border-zinc-600 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'"
+              ? 'bg-white text-primary-700 hover:bg-primary-50'
+              : 'bg-boton-main text-white hover:bg-boton-main-hover'"
           >
             {{ item.ctaTexto ?? 'Más información' }}
           </a>

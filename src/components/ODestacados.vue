@@ -10,19 +10,19 @@ function formatFecha(iso) {
 </script>
 
 <template>
-  <section class="py-14 px-6 bg-white dark:bg-zinc-950">
+  <section class="py-14 px-6 bg-crema dark:bg-zinc-950">
     <div class="max-w-6xl mx-auto">
-      <h2 v-if="titulo" class="text-2xl font-semibold text-zinc-800 dark:text-zinc-100 mb-8">
+      <h2 v-if="titulo" class="font-display text-2xl font-semibold text-primary-800 dark:text-zinc-100 mb-8">
         {{ titulo }}
       </h2>
 
-      <div v-if="items.length === 1" class="flex gap-6 bg-white dark:bg-zinc-800 rounded-xl overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.07),0_-2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4),0_-2px_8px_rgba(0,0,0,0.2)]">
+      <div v-if="items.length === 1" class="flex gap-6 bg-white/80 dark:bg-zinc-800 rounded-xl overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.07),0_-2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4),0_-2px_8px_rgba(0,0,0,0.2)]">
         <img :src="items[0].imagen" :alt="items[0].titulo" class="w-72 shrink-0 object-cover" />
         <div class="p-6 flex flex-col justify-center">
           <p v-if="items[0].fecha" class="text-xs text-zinc-400 dark:text-zinc-500 mb-2">{{ formatFecha(items[0].fecha) }}</p>
-          <h3 class="font-semibold text-xl text-zinc-800 dark:text-zinc-100 mb-3">{{ items[0].titulo }}</h3>
+          <h3 class="font-display font-semibold text-xl text-primary-800 dark:text-zinc-100 mb-3">{{ items[0].titulo }}</h3>
           <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed mb-4">{{ items[0].resumen }}</p>
-          <a :href="items[0].url" class="self-start text-indigo-600 dark:text-indigo-400 text-sm font-medium hover:underline">
+          <a :href="items[0].url" class="self-start text-boton-main dark:text-boton-main text-sm font-medium hover:underline">
             Leer más →
           </a>
         </div>
@@ -33,12 +33,12 @@ function formatFecha(iso) {
           v-for="(item, i) in items"
           :key="i"
           :href="item.url"
-          class="group bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.07),0_-2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4),0_-2px_8px_rgba(0,0,0,0.2)]"
+          class="group bg-white/80 dark:bg-zinc-900 rounded-xl overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.07),0_-2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4),0_-2px_8px_rgba(0,0,0,0.2)]"
         >
           <img :src="item.imagen" :alt="item.titulo" class="w-full h-44 object-cover" />
           <div class="p-5">
             <p v-if="item.fecha" class="text-xs text-zinc-400 dark:text-zinc-500 mb-1">{{ formatFecha(item.fecha) }}</p>
-            <h3 class="font-medium text-zinc-800 dark:text-zinc-100 leading-snug mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            <h3 class="font-display font-medium text-primary-800 dark:text-zinc-100 leading-snug mb-2 group-hover:text-boton-main dark:group-hover:text-boton-main transition-colors">
               {{ item.titulo }}
             </h3>
             <p class="text-zinc-500 dark:text-zinc-400 text-sm line-clamp-3">{{ item.resumen }}</p>

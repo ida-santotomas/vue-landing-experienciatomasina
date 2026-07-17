@@ -33,9 +33,12 @@ onUnmounted(() => clearInterval(timer))
 <template>
   <section class="py-16 bg-primary-50/50 dark:bg-zinc-900 px-6">
     <div class="max-w-6xl mx-auto">
-      <h2 v-if="titulo" class="font-display text-2xl font-semibold text-primary-800 dark:text-zinc-100 text-center mb-10">
-        {{ titulo }}
-      </h2>
+      <div v-if="titulo" class="title-with-underline text-center mb-10">
+        <h2 class="font-display text-4xl font-semibold text-primary-800 dark:text-zinc-100">
+          {{ titulo }}
+        </h2>
+        <img src="/images/Divider.svg" alt="" class="title-underline-img" />
+      </div>
 
       <div class="relative">
         <div class="overflow-hidden">
@@ -49,7 +52,7 @@ onUnmounted(() => clearInterval(timer))
               class="shrink-0 px-3"
               :style="{ width: `${100 / visible}%` }"
             >
-              <div class="h-full bg-white dark:bg-zinc-800 rounded-xl p-6 shadow-[0_4px_16px_rgba(0,0,0,0.07),0_-2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4),0_-2px_8px_rgba(0,0,0,0.2)]">
+              <div class="h-full bg-white dark:bg-zinc-800 rounded-custom p-6 shadow-[0_4px_16px_rgba(0,0,0,0.07),0_-2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4),0_-2px_8px_rgba(0,0,0,0.2)]">
                 <p class="text-zinc-500 dark:text-zinc-300 leading-relaxed italic mb-6 text-sm">"{{ item.texto }}"</p>
                 <div class="flex items-center gap-3">
                   <img

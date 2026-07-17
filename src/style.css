@@ -31,19 +31,29 @@
   --color-bg-light: #e6edec;
   --color-bg-tomasino: #d2d8cc;
 
-  --color-secondary-50: #e6f5ec;
-  --color-secondary-100: #c7e8d1;
-  --color-secondary-200: #a0d9b2;
-  --color-secondary-300: #79ca93;
-  --color-secondary-400: #52bb74;
-  --color-secondary-500: #00a03c;
-  --color-secondary-600: #008c34;
-  --color-secondary-700: #00772c;
-  --color-secondary-800: #006224;
-  --color-secondary-900: #004018;
+  --color-secondary-50: #e2f3e4;
+  --color-secondary-100: #c5e7c9;
+  --color-secondary-200: #a8dba6;
+  --color-secondary-300: #8bcf93;
+  --color-secondary-400: #7ec486;
+  --color-secondary-500: #65b055;
+  --color-secondary-600: #5aa04d;
+  --color-secondary-700: #4d8c42;
+  --color-secondary-800: #407837;
+  --color-secondary-900: #3a7031;
 
-  --color-boton-main: #ff6f43;
-  --color-boton-main-hover: #db542b;
+  --color-cta-50: #fff0e8;
+  --color-cta-100: #ffd9c7;
+  --color-cta-200: #ffb899;
+  --color-cta-300: #ff976b;
+  --color-cta-400: #ff8057;
+  --color-cta-500: #ff6f43;
+  --color-cta-600: #e8633b;
+  --color-cta-700: #cc5733;
+  --color-cta-800: #b04b2b;
+  --color-cta-900: #943f23;
+
+  --color-gray-text: #666666;
 
   --color-stage-vocacional: #c1c600;
   --color-stage-matricula: #009fc6;
@@ -73,4 +83,70 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display) !important;
+}
+
+@utility rounded-custom {
+  border-radius: var(--radius-custom);
+}
+
+@utility slider-track {
+  --slide-index: 0;
+  transform: translateX(calc(-100% * var(--slide-index)));
+}
+
+@utility animate-fade-up {
+  animation: fadeUp 0.8s ease-out forwards, float 3s ease-in-out 1s infinite;
+  opacity: 0;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@utility delay-100 {
+  animation-delay: 100ms;
+}
+
+@utility delay-200 {
+  animation-delay: 200ms;
+}
+
+@utility delay-300 {
+  animation-delay: 300ms;
+}
+
+@utility delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Title with brush-stroke underline */
+.title-with-underline {
+  text-transform: uppercase !important;
+  position: relative !important;
+  display: inline-block !important;
+  padding-bottom: 1rem !important;
+}
+
+.title-underline-img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 16px;
+  width: auto;
 }

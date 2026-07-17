@@ -47,7 +47,7 @@ const colClass = {
 </script>
 
 <template>
-  <section ref="sectionRef" class="py-10 px-6 bg-crema dark:bg-zinc-950">
+  <section ref="sectionRef" class="py-10 px-6 bg-bg-light dark:bg-zinc-950">
     <div class="max-w-6xl mx-auto rounded-2xl bg-white/80 dark:bg-zinc-800 px-10 py-12 shadow-[0_4px_24px_rgba(0,0,0,0.08),0_-2px_8px_rgba(0,0,0,0.04)]">
       <div v-if="titulo || bajada" class="mb-8 flex flex-col gap-3">
         <h2 v-if="titulo" class="font-display text-xl font-bold uppercase tracking-wide text-primary-800 dark:text-white/90">
@@ -59,7 +59,7 @@ const colClass = {
         <div
           v-for="(item, i) in items"
           :key="i"
-          class="bg-crema/50 dark:bg-zinc-700 rounded-xl px-6 py-8 flex flex-col items-center gap-2 text-center shadow-[0_4px_16px_rgba(0,0,0,0.07),0_-2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_28px_rgba(0,0,0,0.13),0_-2px_8px_rgba(0,0,0,0.05)] hover:-translate-y-1 transition-all duration-300 border border-primary-100 dark:border-zinc-600"
+          class="bg-crema/50 dark:bg-zinc-700 rounded-custom px-6 py-8 flex flex-col items-center gap-2 text-center shadow-[0_4px_16px_rgba(0,0,0,0.07),0_-2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_28px_rgba(0,0,0,0.13),0_-2px_8px_rgba(0,0,0,0.05)] hover:-translate-y-1 transition-all duration-300 border border-primary-100 dark:border-zinc-600"
         >
           <p class="text-5xl font-bold leading-none text-primary-700 dark:text-zinc-100 tabular-nums">
             {{ counters[i].toLocaleString('es-CL') }}

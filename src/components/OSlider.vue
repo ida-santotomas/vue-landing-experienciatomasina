@@ -1,76 +1,88 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 
 const props = defineProps({
   slides: { type: Array, required: true },
 })
 
 const current = ref(0)
+const sliderRef = ref(null)
+const animKey = ref(0)
+const scrolled = ref(false)
 let timer = null
 
 function goTo(i) {
   current.value = i
+  animKey.value++
   resetTimer()
 }
 function next() {
   current.value = (current.value + 1) % props.slides.length
+  animKey.value++
 }
 function resetTimer() {
   clearInterval(timer)
   if (props.slides.length > 1) timer = setInterval(next, 6000)
 }
 
-onMounted(() => resetTimer())
-onUnmounted(() => clearInterval(timer))
+function onScroll() {
+  scrolled.value = window.scrollY > 80
+}
+
+const tituloLineas = computed(() => {
+  const html = props.slides[current.value]?.titulo ?? ''
+  return html.split('<br>')
+})
+
+watch(current, (val) => {
+  if (sliderRef.value) {
+    sliderRef.value.style.setProperty('--slide-index', val)
+  }
+})
+
+onMounted(() => {
+  if (sliderRef.value) {
+    sliderRef.value.style.setProperty('--slide-index', 0)
+  }
+  window.addEventListener('scroll', onScroll, { passive: true })
+  resetTimer()
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  clearInterval(timer)
+})
 </script>
 
 <template>
-  <section class="relative overflow-hidden w-full bg-slate-100" style="min-height: 70vh;">
+  <section class="relative overflow-hidden w-full bg-bg-light h-[calc(100vh-119px)]">
 
     <!-- Slides -->
     <div
-      class="flex h-full transition-transform duration-700 ease-in-out"
-      :style="{ transform: `translateX(-${current * 100}%)` }"
+      ref="sliderRef"
+      class="slider-track flex h-full transition-transform duration-700 ease-in-out"
     >
       <div
         v-for="(slide, i) in slides"
         :key="i"
-        class="shrink-0 w-full relative"
-        style="min-height: 70vh;"
+        class="shrink-0 w-full relative flex items-center h-full"
       >
-        <!-- Imagen de fondo -->
-        <img
-          :src="slide.imagen"
-          :alt="slide.titulo"
-          class="absolute inset-0 w-full h-full object-cover"
-        />
-
-        <!-- Panel full-width, alto completo -->
-        <div
-          class="absolute inset-0 flex items-center"
-          style="background: rgba(0,0,0,0.58); backdrop-filter: blur(2px);"
-        >
-          <!-- Texto alineado al borde izquierdo del max-w-6xl, contenido a ~50% -->
-          <div class="flex flex-col gap-6" style="padding-left: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem)); max-width: 56rem;">
-            <h1
-              class="font-display font-black leading-none tracking-tight"
-              style="font-size: clamp(2.8rem, 4.5vw, 5rem);"
-            >
-              {{ slide.titulo }}
-            </h1>
-
-            <p v-if="slide.subtitulo" class="text-base leading-relaxed text-white/80">
-              {{ slide.subtitulo }}
-            </p>
-
-            <a
-              v-if="slide.cta"
-              :href="slide.cta.url"
-              class="self-start text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-lg transition-all bg-boton-main hover:bg-boton-main-hover text-white"
-            >
-              {{ slide.cta.texto }}
-            </a>
-          </div>
+        <!-- Texto centrado -->
+        <div class="w-full max-w-6xl mx-auto flex flex-col items-center text-center gap-6 px-6">
+          <h1
+            :key="animKey"
+            class="font-display font-black leading-none tracking-tight text-primary-900 text-[clamp(1rem,9.7vw,10rem)]"
+          >
+            <span
+              v-for="(linea, idx) in tituloLineas"
+              :key="idx"
+              v-html="linea"
+              class="block animate-fade-up transition-all duration-500 ease-in-out"
+              :class="[
+                scrolled ? 'opacity-0 -translate-y-8' : 'opacity-100 translate-y-0',
+                idx === 0 ? 'delay-100' : idx === 1 ? 'delay-200' : 'delay-300'
+              ]"
+            ></span>
+          </h1>
         </div>
       </div>
     </div>
@@ -81,8 +93,7 @@ onUnmounted(() => clearInterval(timer))
         v-for="(_, i) in slides"
         :key="i"
         @click="goTo(i)"
-        :class="['rounded-full transition-all duration-300', i === current ? 'w-6 h-2.5' : 'w-2.5 h-2.5']"
-        :style="i === current ? 'background:rgba(255,255,255,0.9);' : 'background:rgba(255,255,255,0.35);'"
+        :class="['rounded-full transition-all duration-300', i === current ? 'w-6 h-2.5 bg-primary-500' : 'w-2.5 h-2.5 bg-primary-300']"
         :aria-label="`Ir al slide ${i + 1}`"
       />
     </div>

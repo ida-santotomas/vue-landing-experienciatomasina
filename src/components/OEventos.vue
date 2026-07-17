@@ -25,10 +25,13 @@ function rangoFecha(inicio, fin) {
     <div class="max-w-6xl mx-auto">
 
       <div class="flex items-baseline justify-between mb-6 border-b border-primary-200 dark:border-zinc-700 pb-4">
-        <h2 class="font-display text-xl font-bold uppercase tracking-wide text-primary-800 dark:text-zinc-200">
-          {{ titulo }}
-        </h2>
-        <a v-if="verMas" :href="verMas.url" class="text-sm text-boton-main dark:text-boton-main hover:text-boton-main-hover dark:hover:text-boton-main-hover transition-colors flex items-center gap-1 shrink-0">
+        <div class="title-with-underline">
+          <h2 class="font-display text-4xl font-bold tracking-wide text-primary-800 dark:text-zinc-200">
+            {{ titulo }}
+          </h2>
+          <img src="/images/Divider.svg" alt="" class="title-underline-img" />
+        </div>
+        <a v-if="verMas" :href="verMas.url" class="text-sm text-cta-500 dark:text-cta-500 hover:text-cta-600 dark:hover:text-cta-600 transition-colors flex items-center gap-1 shrink-0">
           {{ verMas.texto }}
           <svg class="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

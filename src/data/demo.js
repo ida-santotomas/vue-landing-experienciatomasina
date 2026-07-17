@@ -311,7 +311,7 @@ export const blocks = [
   },
   {
     type: 'bloques',
-    titulo: 'Soluciones para cada necesidad',
+    titulo: 'Escoge la Institución de tu interés para ofrecerte una mejor experiencia',
     bajada: 'Contamos con una variedad de servicios diseñados para acompañarte en cada etapa. Accede a los recursos que mejor se adaptan a tu proyecto.',
     items: [
       {

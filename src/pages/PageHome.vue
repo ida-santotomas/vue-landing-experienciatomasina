@@ -9,8 +9,8 @@ import OProyectos from '../components/OProyectos.vue'
 
 const slides = [
   {
-    titulo: 'Diseña experiencias que perduran.',
-    subtitulo: 'Componentes Vue 3 listos para adaptar a cualquier marca, sin dependencias externas.',
+    titulo: 'Súmate y vive la<br><span class="inline-block bg-primary-900 text-white px-3 py-1 -rotate-1 tracking-wide">EXPERIENCIA</span><br><span class="inline-block bg-secondary-500 text-white px-3 py-1 rotate-1 tracking-wide">TOMASINA</span>',
+    subtitulo: 'Estudiar no es solo a dónde quieres llegar, sino el camino. Por eso te invitamos a conocer la Experiencia Tomasina: una ruta de servicios y apoyos con sello de excelencia y formación integral, que estará presente en tu carrera para acompañarte en cada etapa.',
     imagen: 'https://picsum.photos/id/180/1400/800',
     cta: { texto: 'Explorar componentes', url: '#' },
   },
@@ -28,12 +28,12 @@ const cifras = {
 }
 
 const bloques = {
-  titulo: 'Soluciones para cada necesidad',
-  bajada: 'Contamos con servicios diseñados para acompañarte en cada etapa del proyecto.',
+  titulo: 'Escoge la Institución de tu interés para ofrecerte una mejor experiencia',
+  bajada: null,
   items: [
-    { acento: true, titulo: 'Servicios y soluciones', descripcion: 'Portafolio completo de servicios digitales adaptados a organizaciones de cualquier tamaño.', url: '#', ctaTexto: 'Conocer servicios' },
-    { icono: 'escudo', titulo: 'Soporte y garantía', descripcion: 'Planes de mantenimiento con tiempos de respuesta garantizados.', url: '#', ctaTexto: 'Más información' },
-    { icono: 'grafico', titulo: 'Analítica e informes', descripcion: 'Dashboards y reportes en tiempo real para tomar mejores decisiones.', url: '#', ctaTexto: 'Más información' },
+    { titulo: 'Universidad', descripcion: 'Te acompañamos desde antes de entrar y hasta después de egresar para potenciarte junto a la Red Transformadora de Chile.', url: '#', ctaTexto: 'Vive la Experiencia UST' },
+    { titulo: 'Instituto Profesional', descripcion: 'Medio millón de tomasinos hoy son parte de esta gran red, unida por un sello de excelencia y formación integral.', url: '#', ctaTexto: 'Vive la Experiencia IP' },
+    { titulo: 'Centro de Formación Técnica', descripcion: 'Conoce más sobre esta ruta de servicios y apoyos unida por un sello de excelencia y formación integral.', url: '#', ctaTexto: 'Vive la Experiencia CFT' },
   ],
 }
 
@@ -79,7 +79,7 @@ const proyectos = {
 
 <template>
   <OSlider :slides="slides" />
-  <OCifras :titulo="cifras.titulo" :bajada="cifras.bajada" :items="cifras.items" />
+  <!-- <OCifras :titulo="cifras.titulo" :bajada="cifras.bajada" :items="cifras.items" /> -->
   <OBloques :titulo="bloques.titulo" :bajada="bloques.bajada" :items="bloques.items" />
   <ODestacados :titulo="destacados.titulo" :items="destacados.items" />
   <OTestimonios :titulo="testimonios.titulo" :items="testimonios.items" />
